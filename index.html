@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#171316">
+<title>A Little Piece of December ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2ece5;--paper:#fffaf5;--ink:#211b1e;--muted:#817471;--red:#8d2633;--line:#e5d9d0;--black:#171519}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#fffaf5 0,#f2ece5 54%,#e9dfd7 100%);color:var(--ink);font-family:'DM Sans',sans-serif}
+.page{width:min(100% - 30px,900px);margin:auto;padding:30px 0 34px;text-align:center}
+.topline{display:flex;align-items:center;justify-content:center;gap:17px;color:var(--red);font:italic 16px 'Playfair Display',serif;letter-spacing:.06em}
+.topline:before,.topline:after{content:"";height:1px;width:clamp(35px,12vw,110px);background:#cbbab0}
+h1{font:400 clamp(43px,9vw,76px)/1 'Playfair Display',Georgia,serif;letter-spacing:-.045em;margin:18px 0 10px}
+h1 em{color:var(--red);font-weight:400}
+.subtitle{font:italic 16px 'Playfair Display',serif;color:#776a67;margin:0 auto 14px;line-height:1.7}
+.date{font-size:9px;letter-spacing:.32em;color:#9b8982;margin:17px 0 12px}
+.scene{perspective:1200px;width:min(100%,590px);margin:0 auto;position:relative}
+.flip-card{width:100%;position:relative;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.2,.75,.2,1);cursor:pointer;outline:none}
+.flip-card.is-back{transform:rotateY(180deg)}
+.face{position:relative;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#fffdf9,#f4ece5);border:1px solid #e5d9d0;box-shadow:0 25px 65px #37231c18;min-height:490px;display:flex;align-items:center;justify-content:center}
+.face.back{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(145deg,#242126,#111014);border-color:#393238;color:#fff8f2}
+.hoodie-svg{width:min(100%,510px);height:auto;display:block;filter:drop-shadow(0 22px 16px #0002);padding:10px}
+.face.back .hoodie-svg{filter:drop-shadow(0 22px 16px #0007)}
+.hoodie-wrap{width:100%;position:relative;display:flex;align-items:center;justify-content:center}
+.pocket-hit{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);width:37%;height:15%;border:0;background:transparent;border-radius:8px;cursor:pointer;z-index:4}
+.pocket-hit:focus-visible{outline:2px solid #c75a68;outline-offset:3px}
+.pocket-label{position:absolute;z-index:3;left:50%;top:70%;transform:translate(-50%,-50%);font:italic 13px 'Playfair Display',serif;color:#d8c9c8;pointer-events:none;letter-spacing:.04em;text-shadow:0 1px 4px #000}
+.back-message{position:absolute;z-index:3;left:50%;top:49%;transform:translate(-50%,-50%);width:55%;color:#f3e8e3;text-align:center;pointer-events:none}
+.back-message .tiny{font-size:9px;letter-spacing:.25em;color:#d58a91;text-transform:uppercase}
+.back-message .mainline{font:italic clamp(17px,4vw,27px)/1.5 'Playfair Display',serif;margin:13px 0}
+.back-message .smallline{font:10px 'DM Sans',sans-serif;letter-spacing:.16em;color:#b9a9aa}
+.hint{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8b7c77;margin:17px 0 0}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:19px 0 0}
+.control{border:1px solid #d7c7bd;background:#fffaf5;color:#5e4d4b;border-radius:30px;padding:11px 17px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.control:hover{border-color:var(--red);color:var(--red);transform:translateY(-1px)}
+.control.primary{background:var(--red);color:white;border-color:var(--red)}
+.footer{margin:31px 0 0;color:#9b8982;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+.overlay{position:fixed;inset:0;z-index:20;background:#171316a8;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}
+.overlay.show{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.letter{width:min(100%,480px);max-height:85vh;overflow:auto;position:relative;background:#fffaf5;border:1px solid #eadbd2;border-radius:19px;padding:35px 27px 29px;box-shadow:0 25px 80px #0004;text-align:center;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:translateY(18px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.letter .stamp{font-size:27px;color:var(--red)}
+.letter small{display:block;color:var(--red);font-size:9px;letter-spacing:.24em;text-transform:uppercase;margin-top:10px}
+.letter h2{font:italic 39px 'Playfair Display',serif;margin:15px 0 22px}
+.letter p{font:16px/1.9 'Playfair Display',serif;color:#5b4d4b;margin:0 0 13px}
+.letter .sign{font:italic 19px 'Playfair Display',serif;color:var(--red);margin-top:22px}
+.close{margin-top:22px;border:0;background:var(--black);color:white;border-radius:30px;padding:12px 24px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+@media(max-width:600px){.page{padding-top:24px}.face{min-height:390px;border-radius:21px}.hoodie-svg{padding:0}.back-message{width:58%;top:48%}.pocket-label{font-size:11px}.hint{line-height:1.7;padding:0 12px}.letter{padding:30px 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topline">a little something, just for you</div>
+  <h1>A Little Piece <em>of December</em></h1>
+  <p class="subtitle">A hoodie for the miles between Egypt and Amman. ♡</p>
+  <div class="date">03 · 12 · 2026</div>
+
+  <section class="scene" aria-label="Interactive 3D hoodie">
+    <div class="flip-card" id="hoodieCard" role="button" tabindex="0" aria-label="Turn the hoodie around">
+      <div class="face front">
+        <div class="hoodie-wrap">
+          <svg class="hoodie-svg" viewBox="0 0 560 560" role="img" aria-label="Front of a black hoodie">
+            <defs>
+              <linearGradient id="fabricF" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3c383e"/><stop offset=".3" stop-color="#252228"/><stop offset=".72" stop-color="#151317"/><stop offset="1" stop-color="#302c32"/></linearGradient>
+              <linearGradient id="sleeveF" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#343037"/><stop offset=".55" stop-color="#171519"/><stop offset="1" stop-color="#302c32"/></linearGradient>
+              <linearGradient id="hoodF" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#48424a"/><stop offset=".55" stop-color="#211e23"/><stop offset="1" stop-color="#111014"/></linearGradient>
+            </defs>
+            <path d="M190 143 Q195 39 280 24 Q365 39 370 143 L344 198 Q280 169 216 198Z" fill="url(#hoodF)" stroke="#100f12" stroke-width="8"/>
+            <path d="M224 133 Q230 65 280 59 Q330 65 336 133 Q314 166 280 168 Q246 166 224 133Z" fill="#100f12" stroke="#5b545e" stroke-width="3"/>
+            <path d="M214 151 Q280 191 346 151" fill="none" stroke="#5c5660" stroke-width="3"/>
+            <path d="M194 145 L149 158 Q116 170 101 210 L38 383 Q30 405 52 416 L104 437 Q128 446 139 421 L203 288Z" fill="url(#sleeveF)" stroke="#111014" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M366 145 L411 158 Q444 170 459 210 L522 383 Q530 405 508 416 L456 437 Q432 446 421 421 L357 288Z" fill="url(#sleeveF)" stroke="#111014" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M194 142 Q226 181 280 183 Q334 181 366 142 L411 164 Q430 173 429 201 L411 475 Q280 505 149 475 L131 201 Q130 173 149 164Z" fill="url(#fabricF)" stroke="#100f12" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M150 182 Q175 198 202 202 M410 182 Q385 198 358 202" fill="none" stroke="#625b65" stroke-width="3" opacity=".48"/>
+            <path d="M43 388 L126 419 L113 445 Q106 457 89 449 L48 431 Q29 422 36 403Z M517 388 L434 419 L447 445 Q454 457 471 449 L512 431 Q531 422 524 403Z" fill="#171519" stroke="#0e0d10" stroke-width="5"/>
+            <path d="M149 465 Q280 494 411 465 L409 489 Q280 519 151 489Z" fill="#171519" stroke="#0e0d10" stroke-width="5"/>
+            <path d="M183 346 Q280 368 377 346 L363 428 Q280 450 197 428Z" fill="#201d22" stroke="#514b54" stroke-width="3"/>
+            <path d="M183 346 Q280 369 377 346" fill="none" stroke="#77707a" stroke-width="2" opacity=".7"/>
+            <path d="M260 164 Q251 206 256 236 M300 164 Q309 206 304 236" stroke="#b5adb1" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="256" cy="237" r="4.5" fill="#c9c0c2"/><circle cx="304" cy="237" r="4.5" fill="#c9c0c2"/>
+            <path d="M280 266 C264 251 248 264 255 279 C261 292 280 303 280 303 C280 303 299 292 305 279 C312 264 296 251 280 266Z" fill="#a52f3d"/>
+            <path d="M264 268 Q271 261 278 267" stroke="#e78c96" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <text x="280" y="324" text-anchor="middle" fill="#aaa1a5" font-size="10" letter-spacing="3" font-family="Arial">03 · 12</text>
+            <path d="M156 230 Q145 290 155 350 M404 230 Q415 290 405 350" fill="none" stroke="#77717a" stroke-width="2" opacity=".15"/>
+          </svg>
+          <span class="pocket-label">your little gift ♡</span>
+          <button class="pocket-hit" id="pocketButton" aria-label="Open the hoodie pocket" title="Open the little gift"></button>
+        </div>
+      </div>
+
+      <div class="face back">
+        <div class="hoodie-wrap">
+          <svg class="hoodie-svg" viewBox="0 0 560 560" role="img" aria-label="Back of a black hoodie">
+            <defs>
+              <linearGradient id="fabricB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39353b"/><stop offset=".3" stop-color="#242126"/><stop offset=".72" stop-color="#151317"/><stop offset="1" stop-color="#302c32"/></linearGradient>
+              <linearGradient id="sleeveB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#343037"/><stop offset=".55" stop-color="#171519"/><stop offset="1" stop-color="#302c32"/></linearGradient>
+            </defs>
+            <path d="M190 143 Q195 39 280 24 Q365 39 370 143 L344 198 Q280 169 216 198Z" fill="#29252b" stroke="#100f12" stroke-width="8"/>
+            <path d="M194 145 L149 158 Q116 170 101 210 L38 383 Q30 405 52 416 L104 437 Q128 446 139 421 L203 288Z" fill="url(#sleeveB)" stroke="#111014" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M366 145 L411 158 Q444 170 459 210 L522 383 Q530 405 508 416 L456 437 Q432 446 421 421 L357 288Z" fill="url(#sleeveB)" stroke="#111014" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M194 142 Q226 181 280 183 Q334 181 366 142 L411 164 Q430 173 429 201 L411 475 Q280 505 149 475 L131 201 Q130 173 149 164Z" fill="url(#fabricB)" stroke="#100f12" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M149 465 Q280 494 411 465 L409 489 Q280 519 151 489Z" fill="#171519" stroke="#0e0d10" stroke-width="5"/>
+            <path d="M169 206 Q280 229 391 206" stroke="#625b65" stroke-width="2" opacity=".22" fill="none"/>
+            <path d="M174 421 Q280 445 386 421" stroke="#625b65" stroke-width="2" opacity=".16" fill="none"/>
+          </svg>
+          <div class="back-message">
+            <div class="tiny">A little reminder</div>
+            <div class="mainline">No matter the distance,<br>you deserve warmth.</div>
+            <div class="smallline">FROM EGYPT TO AMMAN · 03.12</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="hint" id="hint">Tap the pocket to find your little gift · Tap the hoodie to turn it around</p>
+  <div class="controls">
+    <button class="control" id="turnButton" type="button">Turn hoodie ↻</button>
+    <button class="control primary" id="backButton" type="button">Front side ♡</button>
+  </div>
+  <footer class="footer">Made with warmth · December 3rd, 2026</footer>
+</main>
+
+<div class="overlay" id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <article class="letter">
+    <div class="stamp">♡</div>
+    <small>something tucked in your pocket</small>
+    <h2 id="letterTitle">A little note for you</h2>
+    <p>I wish I could hand you this hoodie for real, and see you wear it on a cold day.</p>
+    <p>Since I can't do that from here, I left you this little one instead. I hope it brings you a tiny bit of warmth, makes you smile, and reminds you that distance doesn't have to make every sweet thing feel far away.</p>
+    <div class="sign">Stay cozy, okay? ♡</div>
+    <button class="close" id="closeLetter" type="button">Fold the note</button>
+  </article>
+</div>
+
+<script>
+const card=document.getElementById('hoodieCard');
+const overlay=document.getElementById('letterOverlay');
+const hint=document.getElementById('hint');
+function turn(){card.classList.toggle('is-back');}
+card.addEventListener('click',e=>{if(e.target.closest('#pocketButton'))return;turn();});
+card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn();}});
+document.getElementById('turnButton').addEventListener('click',turn);
+document.getElementById('backButton').addEventListener('click',()=>card.classList.remove('is-back'));
+document.getElementById('pocketButton').addEventListener('click',e=>{e.stopPropagation();overlay.classList.add('show');hint.textContent='A little note, just for you ♡';});
+function closeNote(){overlay.classList.remove('show');}
+document.getElementById('closeLetter').addEventListener('click',closeNote);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeNote();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNote();});
+</script>
+</body>
+</html>
